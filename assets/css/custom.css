@@ -38,3 +38,7 @@ section.gallery { max-width: 1100px; padding-right: 1.5rem; padding-left: 1.5rem
 .filter-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .pswp__dynamic-caption .tag-link { cursor: pointer; text-decoration: underline; text-decoration-color: #666; text-underline-offset: 3px; }
 .pswp__dynamic-caption .tag-link:hover { text-decoration-color: currentColor; }
+
+@media (pointer: coarse) {
+  .pswp__dynamic-caption .tag-link { display: inline-block; padding: 0.5em 0.15em; }
+}
