@@ -34,8 +34,11 @@
       {{ $info := site.Params.captionInfo | default "Shot on 4x5 negative film · Ebony 45S" }}
       {{ $line2 := $info }}
       {{ with .Params.year }}{{ $line2 = printf "%s · %s" $info . }}{{ end }}
-      {{ $caption := $line2 }}
-      {{ if .Title }}{{ $caption = printf "%s\n%s" .Title $line2 }}{{ end }}
+      {{ $lines := slice }}
+      {{ with .Title }}{{ $lines = $lines | append . }}{{ end }}
+      {{ with .Params.tags }}{{ $lines = $lines | append (delimit . " · ") }}{{ end }}
+      {{ $lines = $lines | append $line2 }}
+      {{ $caption := delimit $lines "\n" }}
       {{ $thumbnail := $image.Filter (slice images.AutoOrient (images.Process "fit 600x600")) }}
       {{ $full := $image.Filter (slice images.AutoOrient (images.Process "fit 1600x1600")) }}
       {{ $color := index $thumbnail.Colors 0 | default "transparent" }}

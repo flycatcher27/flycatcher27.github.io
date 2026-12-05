@@ -5,75 +5,97 @@ resources:
   - src: "2011-picture-001.jpg"
     params:
       year: "2011"
+      tags: ["Bangalore", "Big Banyan Tree", "Trees"]
   - src: "2011-picture-006.jpg"
     params:
       year: "2011"
+      tags: ["Bangalore", "Cubbon Park", "Trees"]
   - src: "2011-picture-022.jpg"
     params:
       year: "2011"
+      tags: ["Bangalore", "Lalbagh", "Trees"]
   - src: "2012-nov-1-027.jpg"
     params:
       year: "2012"
+      tags: ["Cubbon Park"]
   - src: "2012-nov-1-039.jpg"
     params:
       year: "2012"
+      tags: ["Cityscape"]
   - src: "2012-nov-1-041.jpg"
     params:
       year: "2012"
+      tags: ["Cityscape"]
   - src: "2012-sep-002.jpg"
     params:
       year: "2012"
+      tags: ["Paris"]
   - src: "2012-sep-010.jpg"
     params:
       year: "2012"
+      tags: ["Paris"]
   - src: "2012-sep-016.jpg"
     params:
       year: "2012"
+      tags: ["Bangalore"]
   - src: "2012-sep-017.jpg"
     params:
       year: "2012"
+      tags: ["Cityscape"]
   - src: "2012-sep-022.jpg"
     params:
       year: "2012"
   - src: "2012-sep-025.jpg"
     params:
       year: "2012"
+      tags: ["Bangalore"]
   - src: "2013-dec-1-125.jpg"
     params:
       year: "2013"
+      tags: ["Cubbon Park", "Trees"]
   - src: "2013-nov-1-122.jpg"
     params:
       year: "2013"
   - src: "2013-dec-1-033.jpg"
     params:
       year: "2013"
+      tags: ["Cubbon Park", "Trees"]
   - src: "2013-dec-1-130.jpg"
     params:
       year: "2013"
+      tags: ["Cubbon Park", "Trees"]
   - src: "2013-dec-1-135.jpg"
     params:
       year: "2013"
+      tags: ["Yelagiri Hills"]
   - src: "2013-dec-1-139.jpg"
     params:
       year: "2013"
+      tags: ["Cubbon Park", "Trees"]
   - src: "2013-feb-1-052-1.jpg"
     params:
       year: "2013"
+      tags: ["Bangalore", "Landscape", "Trees"]
   - src: "2013-feb-1-065.jpg"
     params:
       year: "2013"
+      tags: ["Bangalore", "Cityscape"]
   - src: "2013-feb-1-047.jpg"
     params:
       year: "2013"
+      tags: ["Bangalore", "Tabletop"]
   - src: "2013-feb-1-050.jpg"
     params:
       year: "2013"
+      tags: ["Bangalore", "Trees"]
   - src: "2013-feb-1-064.jpg"
     params:
       year: "2013"
+      tags: ["Bangalore", "Cityscape", "Trees"]
   - src: "2013-feb-1-067.jpg"
     params:
       year: "2013"
+      tags: ["Bangalore", "Landscape"]
   - src: "2013-july-1-100.jpg"
     params:
       year: "2013"
