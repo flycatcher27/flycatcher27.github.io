@@ -79,3 +79,9 @@ nav.page-tabs a[aria-current="page"] { color: var(--text-1); text-decoration-col
 .prose .caption { display: block; text-align: center; color: var(--text-2); font-size: 0.9rem; font-style: italic; }
 .prose img + .caption { margin-top: -1.25rem; }
 .j-back { text-align: center; margin: 0 0 4rem; color: var(--text-2); }
+
+/* year always visible on thumbnails; fades out while hovering */
+#gallery .gallery-item[data-year]::after { opacity: 1; }
+@media (hover: hover) {
+  #gallery .gallery-item[data-year]:hover::after { opacity: 0; }
+}
