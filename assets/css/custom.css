@@ -75,7 +75,7 @@ nav.page-tabs a[aria-current="page"] { color: var(--text-1); text-decoration-col
 @media (max-width: 640px) { .journal-list article a { grid-template-columns: 1fr; } .journal-list .j-desc { grid-column: 1; } }
 .journal-post hgroup time { color: var(--text-2); }
 .journal-post .prose { margin: 0 auto 3rem; padding: 0 1.5rem; }
-.journal-post .prose img { display: block; width: calc(100vw - 3rem); max-width: 1100px; height: auto; position: relative; left: 50%; transform: translateX(-50%); }
+.journal-post .prose img { display: block; width: auto; height: auto; max-width: 100%; max-height: 75vh; margin: 0 auto; }
 .prose .caption { display: block; text-align: center; color: var(--text-2); font-size: 0.9rem; font-style: italic; }
 .prose img + .caption { margin-top: -1.25rem; }
 .j-back { text-align: center; margin: 0 0 4rem; color: var(--text-2); }
