@@ -32,20 +32,32 @@
     {{ range sort $images (.Params.sort_by | default "Name") (.Params.sort_order | default "asc") }}
       {{ $image := .image }}
       {{ $info := site.Params.captionInfo | default "Shot on 4x5 negative film · Ebony 45S" }}
-      {{ $line2 := $info }}
-      {{ with .Params.year }}{{ $line2 = printf "%s · %s" $info . }}{{ end }}
-      {{ $lines := slice }}
-      {{ with .Title }}{{ $lines = $lines | append . }}{{ end }}
-      {{ with .Params.tags }}{{ $lines = $lines | append (delimit . " · ") }}{{ end }}
-      {{ $lines = $lines | append $line2 }}
-      {{ $caption := delimit $lines "\n" }}
+      {{ $year := .Params.year }}
+      {{ $ftags := slice }}
+      {{ with $year }}{{ $ftags = $ftags | append . }}{{ end }}
+      {{ range .Params.tags }}{{ $ftags = $ftags | append . }}{{ end }}
+      {{ $plain := slice }}
+      {{ with .Title }}{{ $plain = $plain | append . }}{{ end }}
+      {{ with .Params.tags }}{{ $plain = $plain | append (delimit . " · ") }}{{ end }}
+      {{ $plain = $plain | append (cond (ne (string $year) "") (printf "%s · %s" $info $year) $info) }}
+      {{ $html := slice }}
+      {{ with .Title }}{{ $html = $html | append (printf "<div>%s</div>" (. | htmlEscape)) }}{{ end }}
+      {{ with .Params.tags }}
+        {{ $links := slice }}
+        {{ range . }}{{ $links = $links | append (printf `<span class="tag-link" role="link" tabindex="0" data-tag="%s">%s</span>` (. | htmlEscape) (. | htmlEscape)) }}{{ end }}
+        {{ $html = $html | append (printf "<div>%s</div>" (delimit $links " · ")) }}
+      {{ end }}
+      {{ $last := $info | htmlEscape }}
+      {{ with $year }}{{ $last = printf `%s · <span class="tag-link" role="link" tabindex="0" data-tag="%s">%s</span>` $last (. | htmlEscape) (. | htmlEscape) }}{{ end }}
+      {{ $html = $html | append (printf "<div>%s</div>" $last) }}
       {{ $thumbnail := $image.Filter (slice images.AutoOrient (images.Process "fit 600x600")) }}
       {{ $full := $image.Filter (slice images.AutoOrient (images.Process "fit 1600x1600")) }}
       {{ $color := index $thumbnail.Colors 0 | default "transparent" }}
-      <a class="gallery-item" href="{{ if $publishResources }}{{ $image.RelPermalink }}{{ else }}{{ $full.RelPermalink }}{{ end }}" data-pswp-src="{{ $full.RelPermalink }}" data-pswp-width="{{ $full.Width }}" data-pswp-height="{{ $full.Height }}" data-pswp-target="{{ $image.Name | urlize }}"{{ with .Params.year }} data-year="{{ . }}"{{ end }} title="{{ $caption }}" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: {{ $thumbnail.Width }} / {{ $thumbnail.Height }}">
+      <a class="gallery-item" href="{{ if $publishResources }}{{ $image.RelPermalink }}{{ else }}{{ $full.RelPermalink }}{{ end }}" data-pswp-src="{{ $full.RelPermalink }}" data-pswp-width="{{ $full.Width }}" data-pswp-height="{{ $full.Height }}" data-pswp-target="{{ $image.Name | urlize }}"{{ with .Params.year }} data-year="{{ . }}"{{ end }}{{ with $ftags }} data-tags="{{ delimit . "|" }}"{{ end }} title="{{ .Title }}" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: {{ $thumbnail.Width }} / {{ $thumbnail.Height }}">
         <figure style="background-color: {{ $color }}; aspect-ratio: {{ $thumbnail.Width }} / {{ $thumbnail.Height }}">
-          <img class="lazyload" width="{{ $thumbnail.Width }}" height="{{ $thumbnail.Height }}" data-src="{{ $thumbnail.RelPermalink }}" alt="{{ $caption }}" />
+          <img class="lazyload" width="{{ $thumbnail.Width }}" height="{{ $thumbnail.Height }}" data-src="{{ $thumbnail.RelPermalink }}" alt="{{ delimit $plain "\n" }}" />
         </figure>
+        <div class="pswp-caption-content" style="display:none">{{ delimit $html "" | safeHTML }}</div>
         <meta itemprop="contentUrl" content="{{ if $publishResources }}{{ $image.RelPermalink }}{{ else }}{{ $full.RelPermalink }}{{ end }}" />
         {{ with site.Params.Author }}
           <span itemprop="creator" itemtype="https://schema.org/Person" itemscope>
@@ -55,22 +67,55 @@
       </a>
     {{ end }}
   </div>
-  {{/* Shuffle the thumbnails on every visit. Runs before the theme's own script lays the rows out.
-       Turn it off for an album with `shuffle: false` in its index.md front matter. */}}
+  {{/* Runs before the theme lays the rows out: filters by ?tag=, shuffles, wires up clickable tags.
+       Turn the shuffle off for an album with `shuffle: false` in its index.md front matter. */}}
   {{ $shuffle := true }}
   {{ if isset .Params "shuffle" }}{{ $shuffle = .Params.shuffle }}{{ end }}
-  {{ if $shuffle }}
-    <script>
-      (function () {
-        var g = document.getElementById("gallery");
-        if (!g) return;
-        var a = Array.prototype.slice.call(g.children);
-        for (var i = a.length - 1; i > 0; i--) {
-          var j = Math.floor(Math.random() * (i + 1));
-          var t = a[i]; a[i] = a[j]; a[j] = t;
+  <script>
+    (function () {
+      var g = document.getElementById("gallery");
+      if (!g) return;
+      var path = location.pathname;
+      var items = Array.prototype.slice.call(g.children);
+      var tag = new URLSearchParams(location.search).get("tag");
+      var note = null;
+      if (tag) {
+        var t = tag.toLowerCase();
+        var keep = items.filter(function (a) {
+          return (a.getAttribute("data-tags") || "").toLowerCase().split("|").indexOf(t) > -1;
+        });
+        if (keep.length) {
+          items.forEach(function (a) { if (keep.indexOf(a) < 0) g.removeChild(a); });
+          items = keep;
+          note = document.createElement("p");
+          note.className = "filter-note";
+          note.appendChild(document.createTextNode(tag + " \u00b7 " + keep.length + (keep.length === 1 ? " photograph" : " photographs") + " \u00b7 "));
+          var all = document.createElement("a");
+          all.href = path;
+          all.textContent = "show all";
+          note.appendChild(all);
         }
-        a.forEach(function (n) { g.appendChild(n); });
-      })();
-    </script>
-  {{ end }}
+      }
+      if ({{ $shuffle }}) {
+        for (var i = items.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var x = items[i]; items[i] = items[j]; items[j] = x;
+        }
+      }
+      items.forEach(function (n) { g.appendChild(n); });
+      if (note) g.parentNode.insertBefore(note, g);
+      function go(el) {
+        location.href = path + "?tag=" + encodeURIComponent(el.getAttribute("data-tag"));
+      }
+      document.addEventListener("click", function (e) {
+        var el = e.target.closest && e.target.closest(".tag-link");
+        if (el) go(el);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "Enter") return;
+        var el = e.target.closest && e.target.closest(".tag-link");
+        if (el) go(el);
+      });
+    })();
+  </script>
 </section>
