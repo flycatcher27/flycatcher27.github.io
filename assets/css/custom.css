@@ -11,3 +11,25 @@ body {
 }
 hgroup h1 { font-weight: 400; font-size: 1.5rem; line-height: 2rem; }
 section.gallery { max-width: 1100px; padding-right: 1.5rem; padding-left: 1.5rem; }
+
+/* year shown on hover, bottom-left of each thumbnail */
+.gallery-item[data-year]::after {
+  content: attr(data-year);
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.5rem;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  color: #e9e7e1;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+.gallery-item figure img { transition: filter 0.25s; }
+@media (hover: hover) {
+  .gallery-item:hover::after { opacity: 1; }
+  .gallery-item:hover img { filter: brightness(0.75); }
+}
+
+.pswp__dynamic-caption { white-space: pre-line; }
