@@ -1,7 +1,7 @@
 ---
 title: "Phulhara Ridge Trek"
 date: 2022-11-01
-draft: true
+draft: false
 description: "A November 2022 trek along the Phulhara Ridge, with photographs from the trail and campsites."
 ---
 
