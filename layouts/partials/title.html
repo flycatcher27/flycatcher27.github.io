@@ -1,0 +1,22 @@
+{{ $isTab := false }}
+{{ range site.Menus.main }}{{ if page.IsMenuCurrent .Menu . }}{{ $isTab = true }}{{ end }}{{ end }}
+{{ if $isTab }}
+  <h1 class="sr-only">{{ .Title }}</h1>
+  <nav class="page-tabs" aria-label="Main">
+    {{ range site.Menus.main }}
+      <a href="{{ .URL }}"{{ if page.IsMenuCurrent .Menu . }} aria-current="page"{{ end }}>{{ .Name }}</a>
+    {{ end }}
+  </nav>
+  {{ with .Params.Description }}
+    <hgroup>
+      <p>{{ . | markdownify }}</p>
+    </hgroup>
+  {{ end }}
+{{ else if .Title }}
+  <hgroup>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.Description }}
+      <p>{{ . | markdownify }}</p>
+    {{ end }}
+  </hgroup>
+{{ end }}

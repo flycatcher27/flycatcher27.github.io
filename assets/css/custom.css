@@ -42,3 +42,24 @@ section.gallery { max-width: 1100px; padding-right: 1.5rem; padding-left: 1.5rem
 @media (pointer: coarse) {
   .pswp__dynamic-caption .tag-link { display: inline-block; padding: 0.5em 0.15em; }
 }
+
+/* tabs in the header: a visible row on wide screens, the hamburger menu on phones */
+body > header nav.tabs { display: none; }
+body > header nav.tabs a { padding: 0.5rem 0.9rem; border-radius: 0.5rem; color: var(--text-2); }
+body > header nav.tabs a:hover,
+body > header nav.tabs a[aria-current="page"] { color: var(--text-1); }
+@media (min-width: 640px) {
+  body > header nav.tabs { display: flex; gap: 0.25rem; }
+  body > header ul.menu-btn { display: none; }
+  body > menu { display: none; }
+}
+
+/* tabs in place of the page title: the current one is underlined */
+nav.page-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem 2.25rem; margin: 0 auto 3rem; padding: 0 1.5rem; }
+nav.page-tabs a { font-size: 1.5rem; color: var(--text-2); text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 0.5rem; }
+nav.page-tabs a:hover { color: var(--text-1); }
+nav.page-tabs a[aria-current="page"] { color: var(--text-1); text-decoration-color: currentColor; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* a one-line italic caption under a photo in a prose page */
+.prose p > em:only-child { display: block; margin-top: -1em; color: var(--text-2); font-size: 0.9rem; font-style: italic; }

@@ -8,3 +8,13 @@ theme = 'gallery'
   [params.gallery]
     boxSpacing = 28
     targetRowHeight = 260
+
+[[menus.main]]
+  name = "Selected work"
+  pageRef = "/selected-work"
+  weight = 10
+
+[[menus.main]]
+  name = "About"
+  pageRef = "/about"
+  weight = 90
