@@ -1,0 +1,12 @@
+{{ define "main" }}
+  <article class="journal-post">
+    <hgroup>
+      <h1>{{ .Title }}</h1>
+      <p><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></p>
+    </hgroup>
+    <section class="prose">
+      {{ .Content }}
+    </section>
+    <p class="j-back"><a href="{{ .Parent.RelPermalink }}">&larr; Journal</a></p>
+  </article>
+{{ end }}

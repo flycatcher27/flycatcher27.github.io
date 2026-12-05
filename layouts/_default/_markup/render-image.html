@@ -1,0 +1,9 @@
+{{- $img := .Page.Resources.Get .Destination -}}
+{{- if $img -}}
+  {{- $img = $img.Filter images.AutoOrient -}}
+  {{- $web := $img.Resize "1600x q85" -}}
+  <img src="{{ $web.RelPermalink }}" width="{{ $web.Width }}" height="{{ $web.Height }}" alt="{{ .Text }}" loading="lazy" />
+{{- else -}}
+  <img src="{{ .Destination | safeURL }}" alt="{{ .Text }}" loading="lazy" />
+{{- end -}}
+{{- with .Title }}<span class="caption">{{ . }}</span>{{ end -}}

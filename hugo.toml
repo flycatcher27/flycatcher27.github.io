@@ -18,3 +18,8 @@ theme = 'gallery'
   name = "About"
   pageRef = "/about"
   weight = 90
+
+[[menus.main]]
+  name = "Journal"
+  pageRef = "/journal"
+  weight = 50

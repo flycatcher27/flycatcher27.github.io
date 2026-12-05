@@ -1,0 +1,16 @@
+{{ define "main" }}
+  {{ partial "title.html" . }}
+  <section class="journal-list">
+    {{ range .RegularPages.ByDate.Reverse }}
+      <article>
+        <a href="{{ .RelPermalink }}">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time>
+          <span class="j-title">{{ .Title }}</span>
+          {{ with .Description }}<span class="j-desc">{{ . }}</span>{{ end }}
+        </a>
+      </article>
+    {{ else }}
+      <p class="j-empty">Nothing here yet.</p>
+    {{ end }}
+  </section>
+{{ end }}
