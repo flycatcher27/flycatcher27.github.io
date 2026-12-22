@@ -23,3 +23,7 @@ theme = 'gallery'
   name = "Journal"
   pageRef = "/journal"
   weight = 50
+
+[[params.series]]
+  name = "Bangalore Parks"
+  keywords = ["Cubbon Park", "Lalbagh"]
