@@ -254,9 +254,15 @@ def copy_if_changed(src, dst):
 # --------------------------------------------------------------------------
 # planning: what should exist in content/
 # --------------------------------------------------------------------------
+ALWAYS = set()   # keywords (lower case) whose photographs are published whatever their rating
+
+
 def pick(files, minimum, warnings, label):
     kept, unrated = [], 0
     for f in files:
+        if ALWAYS and ALWAYS & {t.lower() for t in read_tags(f)}:
+            kept.append(f)
+            continue
         if minimum:
             r = read_rating(f)
             if r is None:
@@ -331,9 +337,7 @@ def build_series(node, dest, weight, dry, stats):
             extra["year"] = years[0]
         if tags:
             extra["tags"] = tags
-        stars = read_rating(f)
-        if stars is not None:
-            extra["rating"] = stars
+        extra["rating"] = read_rating(f) or 0
         if cap or extra:
             resources.append((name, cap, extra or None))
         if not dry:
@@ -450,11 +454,14 @@ def main(argv=None):
     ap.add_argument("--title", default="Photographs", help="site title written to a new content/_index.md")
     ap.add_argument("--root-series", default="Selected work",
                     help="album name for loose photos placed directly in the source folder")
+    ap.add_argument("--always-include", action="append", default=[], metavar="KEYWORD",
+                    help="publish photos carrying this keyword whatever their star rating (repeatable)")
     ap.add_argument("--list-tags", action="store_true",
                     help="only list the star rating and keywords embedded in the exported JPEGs; write nothing")
     ap.add_argument("--dry-run", action="store_true", help="show what would change without writing")
     ap.add_argument("--build", action="store_true", help="run `hugo --minify` afterwards")
     args = ap.parse_args(argv)
+    ALWAYS.update(k.lower() for k in args.always_include)
     if args.list_tags:
         src = Path(args.source).expanduser()
         return list_tags(src) if src.is_dir() else (print(f"Source folder not found: {src}") or 1)

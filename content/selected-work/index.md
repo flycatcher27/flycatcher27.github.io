@@ -148,7 +148,6 @@ resources:
   - src: "2013-may-1-078.jpg"
     params:
       year: "2013"
-      tags: ["Cubbon Park"]
       rating: 4
   - src: "2013-nov-1-121.jpg"
     params:
@@ -185,6 +184,7 @@ resources:
       rating: 4
   - src: "2014-dec-1-214.jpg"
     params:
+      year: "2014"
       tags: ["Cubbon Park"]
       rating: 4
   - src: "2014-dec-1-215.jpg"
@@ -208,18 +208,22 @@ resources:
   - src: "2014-jan-1-144.jpg"
     params:
       year: "2014"
+      tags: ["Foundry"]
       rating: 4
   - src: "2014-jan-1-146.jpg"
     params:
       year: "2014"
+      tags: ["Foundry"]
       rating: 5
   - src: "2014-jan-1-147.jpg"
     params:
       year: "2014"
+      tags: ["Foundry"]
       rating: 4
   - src: "2014-jan-1-149.jpg"
     params:
       year: "2014"
+      tags: ["Foundry"]
       rating: 4
   - src: "2014-jan-1-150.jpg"
     params:

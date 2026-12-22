@@ -1,9 +1,11 @@
 {{ with site.Params.series }}
   {{ $res := $.Resources.ByType "image" }}
   {{ $items := slice }}
+  {{ $intros := slice }}
   {{ range . }}
     {{ $kws := .keywords }}
     {{ $name := .name }}
+    {{ with .intro }}{{ $intros = $intros | append (printf `<div class="series-intro" data-series="%s" hidden>%s</div>` ($name | htmlEscape) (. | markdownify)) }}{{ end }}
     {{ $n := 0 }}
     {{ range $res }}
       {{ $p := .Params.tags | default slice }}
@@ -19,6 +21,7 @@
   {{ if $items }}
     <p class="series-links"><span class="series-label">Series</span>{{ delimit $items " " | safeHTML }}</p>
     <script>if (/[?&]tag=/.test(location.search)) document.currentScript.previousElementSibling.hidden = true;</script>
+    <div class="series-intros" hidden>{{ delimit $intros "" | safeHTML }}</div>
   {{ end }}
 {{ end }}
 <section class="gallery">
@@ -135,6 +138,16 @@
       }
       items.forEach(function (n) { g.appendChild(n); });
       if (note) g.parentNode.insertBefore(note, g);
+      var nm = new URLSearchParams(location.search).get("name");
+      if (nm) {
+        var intros = document.querySelectorAll(".series-intro");
+        for (var k = 0; k < intros.length; k++) {
+          if (intros[k].getAttribute("data-series") === nm) {
+            intros[k].hidden = false;
+            g.parentNode.insertBefore(intros[k], g);
+          }
+        }
+      }
       function go(el) {
         location.href = path + "?tag=" + encodeURIComponent(el.getAttribute("data-tag"));
       }

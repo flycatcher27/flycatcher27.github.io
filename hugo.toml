@@ -27,3 +27,8 @@ theme = 'gallery'
 [[params.series]]
   name = "Bangalore Parks"
   keywords = ["Cubbon Park", "Lalbagh"]
+  intro = "Experienced slowly through a view camera, Cubbon Park and Lalbagh become very different places. Aerial roots, bark and fallen leaves are the starting point for this exploration of intimate landscapes, all shot and developed on film over the years."
+
+[[params.series]]
+  name = "Foundry"
+  keywords = ["Foundry"]
