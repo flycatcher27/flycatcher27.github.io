@@ -331,6 +331,9 @@ def build_series(node, dest, weight, dry, stats):
             extra["year"] = years[0]
         if tags:
             extra["tags"] = tags
+        stars = read_rating(f)
+        if stars is not None:
+            extra["rating"] = stars
         if cap or extra:
             resources.append((name, cap, extra or None))
         if not dry:
