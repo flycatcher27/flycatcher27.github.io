@@ -10,7 +10,7 @@ theme = 'gallery'
     targetRowHeight = 260
 
 [[menus.main]]
-  name = "Selected work"
+  name = "Assorted"
   pageRef = "/selected-work"
   weight = 10
 
