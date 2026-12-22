@@ -45,10 +45,6 @@ resources:
   - src: "2012-sep-022.jpg"
     params:
       year: "2012"
-  - src: "2012-sep-025.jpg"
-    params:
-      year: "2012"
-      tags: ["Bangalore"]
   - src: "2013-dec-1-125.jpg"
     params:
       year: "2013"
@@ -56,6 +52,7 @@ resources:
   - src: "2013-nov-1-122.jpg"
     params:
       year: "2013"
+      tags: ["Cubbon Park"]
   - src: "2013-dec-1-033.jpg"
     params:
       year: "2013"
@@ -87,7 +84,7 @@ resources:
   - src: "2013-feb-1-050.jpg"
     params:
       year: "2013"
-      tags: ["Bangalore", "Trees"]
+      tags: ["Bangalore", "Lalbagh", "Trees"]
   - src: "2013-feb-1-064.jpg"
     params:
       year: "2013"
@@ -117,19 +114,98 @@ resources:
   - src: "2013-may-1-083.jpg"
     params:
       year: "2013"
+      tags: ["Cubbon Park"]
   - src: "2013-may-1-078.jpg"
     params:
       year: "2013"
+      tags: ["Cubbon Park"]
   - src: "2013-nov-1-121.jpg"
     params:
       year: "2013"
+      tags: ["Cubbon Park"]
   - src: "2013-nov-1-123.jpg"
     params:
       year: "2013"
+      tags: ["Cubbon Park"]
   - src: "2013-sep-1-115.jpg"
     params:
       year: "2013"
   - src: "2013-sep-1-120.jpg"
     params:
       year: "2013"
+      tags: ["Cubbon Park"]
+  - src: "2014-april-1-163.jpg"
+    params:
+      year: "2014"
+  - src: "2014-aug-1-194.jpg"
+    params:
+      year: "2014"
+      tags: ["Cubbon Park"]
+  - src: "2014-aug-1-197.jpg"
+    params:
+      year: "2014"
+      tags: ["Cubbon Park"]
+  - src: "2014-dec-1-214.jpg"
+    params:
+      tags: ["Cubbon Park"]
+  - src: "2014-dec-1-215.jpg"
+    params:
+      tags: ["Cubbon Park"]
+  - src: "2014-dec-1-217.jpg"
+    params:
+      tags: ["Cubbon Park"]
+  - src: "2014-feb-1-156-2nds-scan.jpg"
+    params:
+      year: "2014"
+      tags: ["Cubbon Park"]
+  - src: "2014-jan-1-141.jpg"
+    params:
+      year: "2014"
+      tags: ["Cubbon Park"]
+  - src: "2014-jan-1-144.jpg"
+    params:
+      year: "2014"
+  - src: "2014-jan-1-146.jpg"
+    params:
+      year: "2014"
+  - src: "2014-jan-1-147.jpg"
+    params:
+      year: "2014"
+  - src: "2014-jan-1-149.jpg"
+    params:
+      year: "2014"
+  - src: "2014-jan-1-150.jpg"
+    params:
+      year: "2014"
+      tags: ["Cubbon Park"]
+  - src: "2014-jan-1-151.jpg"
+    params:
+      year: "2014"
+      tags: ["Cubbon Park"]
+  - src: "2014-jan-1-155.jpg"
+    params:
+      year: "2014"
+      tags: ["Cubbon Park"]
+  - src: "2014-june-1-165.jpg"
+    params:
+      year: "2014"
+      tags: ["Devbagh"]
+  - src: "2014-june-1-186.jpg"
+    params:
+      year: "2014"
+  - src: "2014-june-1-188.jpg"
+    params:
+      year: "2014"
+  - src: "2014-oct-1-204.jpg"
+    params:
+      year: "2014"
+      tags: ["Cubbon Park"]
+  - src: "2014-oct-1-209.jpg"
+    params:
+      year: "2014"
+      tags: ["Cubbon Park"]
+  - src: "2015-nov-1-238.jpg"
+    params:
+      year: "2015"
+      tags: ["Cubbon Park"]
 ---
